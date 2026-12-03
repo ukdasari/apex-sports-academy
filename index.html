@@ -552,7 +552,8 @@ h3{font-stretch:87.5%;font-weight:800}
 .bdt span{font-size:12.5px;color:var(--mute);line-height:1.2}
 .bdt:hover{border-color:var(--court);background:#eef6f2}
 .bdmsg{grid-column:1/-1;color:var(--mute);margin:8px 0}
-.bdfoot{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.board .bdfoot{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:none}
+.logo{font-stretch:87.5%;margin-right:10px}.links a{padding:10px 7px}
 @media(max-width:1000px){.hin>.wrap{grid-template-columns:1fr}.board{align-self:stretch;margin-bottom:8px;max-width:560px}}
 @media(max-width:480px){.bdlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hart::after{background:linear-gradient(180deg,#06100cb3 0%,#06100cd9 55%,#06100cf2 100%)}}
@@ -569,7 +570,7 @@ h3{font-stretch:87.5%;font-weight:800}
 /* juniors photo band */
 .pband{position:relative;color:#fff;min-height:clamp(420px,62vh,600px);display:flex;align-items:flex-end;overflow:hidden;background:#07130f}
 .pband>.ph{position:absolute;inset:0}
-.pband>.ph>img{object-position:50% 40%}
+.pband>.ph>img{object-position:60% 45%}
 .pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06100cf0 0%,#06100c99 45%,#06100c1a 100%)}
 .pbin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px)}
 .pbtext{max-width:620px}
@@ -823,7 +824,7 @@ h3{font-stretch:87.5%;font-weight:800}
 <!-- Supabase: paste your Project URL and publishable (anon) key below. Leave blank to run in demo mode. -->
 <script>window.APEX_CONFIG={supabaseUrl:'https://rdqseeeecvdmnawiqhyz.supabase.co',supabaseAnonKey:'sb_publishable_aImuHl_23gRpyc4f7tGulw_mvxHhfGp',
  /* Your own photos: put image files next to this page and list them here, e.g. hero:'images/hero.jpg'. Empty = use the built-in illustration. */
- photos:{'hero': 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=2000&q=70&auto=format&fit=crop', 'badminton': 'https://images.unsplash.com/photo-1793312523882-973cb2b10026?w=1000&q=70&auto=format&fit=crop', 'pickleball': 'https://images.unsplash.com/photo-1756477558468-b3e485757470?w=1000&q=70&auto=format&fit=crop', 'tabletennis': 'https://images.unsplash.com/photo-1659303388076-de1535159d6c?w=1000&q=70&auto=format&fit=crop', 'class': 'https://images.unsplash.com/photo-1782892937143-2dc93cb5cd63?w=1400&q=70&auto=format&fit=crop', 'tournament': 'https://images.unsplash.com/photo-1787705190608-352c19d2ba26?w=1400&q=70&auto=format&fit=crop', 'shop': 'https://images.unsplash.com/photo-1708312604109-16c0be9326cd?w=1000&q=70&auto=format&fit=crop', 'coach': 'https://images.unsplash.com/photo-1780233689933-c2f805b3ed36?w=1000&q=70&auto=format&fit=crop', 'night': 'https://images.unsplash.com/photo-1711996151738-657bd95b7cdb?w=1000&q=70&auto=format&fit=crop', 'lounge': 'https://images.unsplash.com/photo-1775993167393-f2add1f8eec2?w=1000&q=70&auto=format&fit=crop'}};</script>
+ photos:{'hero': 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=2000&q=70&auto=format&fit=crop', 'badminton': 'https://images.unsplash.com/photo-1722087642932-9b070e9a066e?w=1000&q=70&auto=format&fit=crop', 'pickleball': 'https://images.unsplash.com/photo-1756477558468-b3e485757470?w=1000&q=70&auto=format&fit=crop', 'tabletennis': 'https://images.unsplash.com/photo-1659303388076-de1535159d6c?w=1000&q=70&auto=format&fit=crop', 'class': 'https://images.unsplash.com/photo-1793312523882-973cb2b10026?w=1400&q=70&auto=format&fit=crop', 'tournament': 'https://images.unsplash.com/photo-1787705190608-352c19d2ba26?w=1400&q=70&auto=format&fit=crop', 'shop': 'https://images.unsplash.com/photo-1708312604109-16c0be9326cd?w=1000&q=70&auto=format&fit=crop', 'coach': 'https://images.unsplash.com/photo-1780233689933-c2f805b3ed36?w=1000&q=70&auto=format&fit=crop', 'night': 'https://images.unsplash.com/photo-1711996151738-657bd95b7cdb?w=1000&q=70&auto=format&fit=crop', 'lounge': 'https://images.unsplash.com/photo-1775993167393-f2add1f8eec2?w=1000&q=70&auto=format&fit=crop'}};</script>
 <script>
 window.ART=(()=>{
 const SK=['#f2c9a8','#dca47e','#b97a56','#8a5a3c','#5c3a27'],HR=['#2b1d16','#141414','#5a3a1e','#3b2a20','#0e0e0e'];
