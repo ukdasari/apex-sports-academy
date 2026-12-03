@@ -570,11 +570,12 @@ h3{font-stretch:87.5%;font-weight:800}
 /* juniors photo band */
 .pband{position:relative;color:#fff;min-height:clamp(420px,62vh,600px);display:flex;align-items:flex-end;overflow:hidden;background:#07130f}
 .pband>.ph{position:absolute;inset:0}
-.pband>.ph>img{object-position:15% 45%}
-.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06100ceb 0%,#06100cb3 40%,#06100c14 72%)}
+.pband>.ph>img{object-position:30% 45%}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#06100ceb 0%,#06100cb3 38%,#06100c14 66%)}
 @media(max-width:800px){.pband::after{background:linear-gradient(0deg,#06100cf2 0%,#06100cb3 55%,#06100c33 100%)}}
 .pbin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px)}
-.pbtext{max-width:620px}
+.pbtext{max-width:560px;margin-left:auto}
+@media(max-width:800px){.pbtext{margin-left:0}}
 .pband h2{font-size:clamp(48px,7vw,96px);margin-bottom:.2em}
 .pband p{color:#e4ece8;font-size:18.5px}
 .pband .btn.ghost{color:#fff;border-color:#ffffffaa}
