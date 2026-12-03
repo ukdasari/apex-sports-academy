@@ -518,6 +518,70 @@ header{background:var(--court2)}
 @media(max-width:700px){.hart::after{background:#0a4033e8}}
 /* footer */
 footer{background:#0c2a22}
+/* ===== Sports layer: real photos, condensed athletic headlines, live court board ===== */
+h1,h2{font-stretch:75%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.92}
+h2{font-size:clamp(38px,5vw,64px)}
+h3{font-stretch:87.5%;font-weight:800}
+.journeys h2,.abox h2,.pcard h2,.wbox h2,.board h2{text-transform:none;font-stretch:87.5%;line-height:1.1}
+.phead h1{text-transform:none;font-stretch:87.5%}
+/* hero */
+.hero{background:#07130f}
+.hart{background:#07130f}
+.hart>img{object-position:72% 30%}
+.hart::after{background:linear-gradient(90deg,#06100ce6 0%,#06100cc4 38%,#06100c40 70%,#06100c26 100%),linear-gradient(180deg,#06100c00 60%,#06100cd9 100%)}
+.hin{min-height:clamp(560px,82vh,760px)}
+.hin>.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hcopy{max-width:none}
+.hero h1{font-size:clamp(54px,8.4vw,124px);line-height:.88;font-stretch:75%;text-transform:uppercase;max-width:none;margin-bottom:.3em}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){color:var(--gold)}
+.hero p{font-size:19px;color:#e4ece8;max-width:44ch}
+.status{background:#00000059;border:1px solid #ffffff26}
+/* live board */
+.board{background:#fff;color:var(--ink);border-radius:10px;padding:20px 20px 16px;box-shadow:0 24px 60px -20px #000c;align-self:end;margin-bottom:24px}
+.board[hidden]{display:none}
+.bdtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.board h2{font-size:24px;margin:0}
+.bdday{color:var(--mute);font-size:14px;font-weight:600}
+.bdtabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ice);border-radius:8px;padding:3px;gap:3px;margin-bottom:12px}
+.bdtabs button{border:0;background:none;border-radius:6px;min-height:40px;font:650 14.5px Archivo,system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:0 6px}
+.bdtabs button[aria-pressed=true]{background:var(--court);color:#fff}
+.bdlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:120px;align-content:start}
+.bdt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 10px 9px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.bdt b{font:900 22px/1 Archivo,system-ui,sans-serif;font-stretch:75%}
+.bdt span{font-size:12.5px;color:var(--mute);line-height:1.2}
+.bdt:hover{border-color:var(--court);background:#eef6f2}
+.bdmsg{grid-column:1/-1;color:var(--mute);margin:8px 0}
+.bdfoot{margin:12px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.hin>.wrap{grid-template-columns:1fr}.board{align-self:stretch;margin-bottom:8px;max-width:560px}}
+@media(max-width:480px){.bdlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.hart::after{background:linear-gradient(180deg,#06100cb3 0%,#06100cd9 55%,#06100cf2 100%)}}
+/* sport cards: photo first */
+.scard{border:0;background:none;border-radius:0}
+.sphoto{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.sphoto .ph{position:absolute;inset:0;aspect-ratio:auto}
+.sphoto .ph>img{transition:transform .5s ease}
+.scard:hover .sphoto .ph>img{transform:scale(1.04)}
+.scap{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(180deg,#0000,#000000c4);color:#fff}
+.scap h3{font-size:clamp(34px,3.4vw,46px);font-stretch:75%;font-weight:900;text-transform:uppercase;line-height:.95;margin:0}
+.scap .cnt{color:var(--gold);font-weight:700;font-stretch:100%}
+.scard .body{padding:14px 2px 0}
+/* juniors photo band */
+.pband{position:relative;color:#fff;min-height:clamp(420px,62vh,600px);display:flex;align-items:flex-end;overflow:hidden;background:#07130f}
+.pband>.ph{position:absolute;inset:0}
+.pband>.ph>img{object-position:50% 40%}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06100cf0 0%,#06100c99 45%,#06100c1a 100%)}
+.pbin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.pbtext{max-width:620px}
+.pband h2{font-size:clamp(48px,7vw,96px);margin-bottom:.2em}
+.pband p{color:#e4ece8;font-size:18.5px}
+.pband .btn.ghost{color:#fff;border-color:#ffffffaa}
+@media(max-width:1300px){.pbin{max-width:none}}
+/* gallery */
+.gal span{background:linear-gradient(180deg,#0000,#000c);font-weight:650}
+.gal button .ph>img{transition:transform .5s}
+.gal button:hover .ph>img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.sphoto .ph>img,.gal button .ph>img{transition:none;transform:none!important}}
 </style>
 </head>
 <body>
@@ -543,10 +607,12 @@ footer{background:#0c2a22}
  <div class="hart ph" data-ph="hero" data-art="hero" aria-hidden="true"></div>
  <div class="hin"><div class="wrap" style="width:100%"><div class="hcopy">
   <div class="status" id="status"><span class="dot"></span><span>Checking hours…</span></div>
-  <h1>Badminton, pickleball and table tennis in Frisco</h1>
-  <p>Sixteen badminton courts, six pickleball courts and ten tables under one roof. Book a court in under a minute, try a free class, or find a coaching program for you or your child.</p>
+  <h1><span>Badminton.</span> <span>Pickleball.</span> <span>Table tennis.</span></h1>
+  <p>Sixteen courts, six pickleball courts and ten tables under one roof in Frisco. Pick a free time on the right and you're booked in two taps.</p>
   <div class="ctas"><button class="btn hot" data-flow="book">Book a court</button><button class="btn ghost" data-flow="trial">Try a free class</button></div>
- </div></div></div>
+ </div>
+  <aside class="board" id="board" aria-labelledby="bdh" hidden><div class="bdtop"><h2 id="bdh">Courts free today</h2><span class="bdday" id="bdday"></span></div><div class="bdtabs" role="group" aria-label="Sport" id="bdtabs"></div><div class="bdlist" id="bdlist" aria-live="polite"></div><p class="bdfoot">Tap a time to book. <button class="lk" data-flow="book">Pick another day</button></p></aside>
+ </div></div>
  <div class="hjw"><div class="wrap">
   <div class="journeys" id="start">
    <h2>What would you like to do?</h2>
@@ -587,6 +653,8 @@ footer{background:#0c2a22}
   <div class="plans" id="plans"></div>
  </div>
 </section>
+
+<section class="pband" aria-labelledby="jbh"><div class="ph" id="jph"></div><div class="pbin"><div class="pbtext"><h2 id="jbh">Junior academy</h2><p>Ages 6 to 17. Small groups by level, coaches who track every player's progress, and a clear path from first rally to tournament squad.</p><div class="acts"><button class="btn hot" data-flow="trial">Book a free class</button><button class="btn ghost" data-flow="coach">Find the right group</button></div></div></div></section>
 
 <section class="band ice" id="coaching">
  <div class="wrap">
@@ -729,7 +797,7 @@ footer{background:#0c2a22}
   <div><h3>Academy</h3><a href="#facility">Facility</a><a href="#schedule">Schedule</a><a href="#shop">Pro shop</a><a href="#faq">FAQ</a></div>
   <div><h3>Info</h3><a href="#contact">Contact us</a><a href="#faq">Rules &amp; regulations</a><a href="#contact">Careers</a><a href="#contact">Privacy policy</a></div>
  </div>
- <div class="legal"><span>© <span id="yr">2026</span> Apex Sports Academy. All rights reserved. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span>Website designed by <a href="https://www.craftbuildstudio.com/">CraftbuildStudio.com</a></span></div>
+ <div class="legal"><span>© <span id="yr">2026</span> Apex Sports Academy. All rights reserved. Photos from <a href="https://unsplash.com/?utm_source=apex&amp;utm_medium=referral">Unsplash</a>. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span><span>Website designed by <a href="https://www.craftbuildstudio.com/">CraftbuildStudio.com</a></span></div>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><figure><div class="ph" id="lbArt"></div><figcaption><span id="lbCap"></span><span class="nav2"><button id="lbPrev" aria-label="Previous">‹</button><button id="lbNext" aria-label="Next">›</button><button id="lbX" aria-label="Close">×</button></span></figcaption></figure></div>
@@ -755,7 +823,7 @@ footer{background:#0c2a22}
 <!-- Supabase: paste your Project URL and publishable (anon) key below. Leave blank to run in demo mode. -->
 <script>window.APEX_CONFIG={supabaseUrl:'https://rdqseeeecvdmnawiqhyz.supabase.co',supabaseAnonKey:'sb_publishable_aImuHl_23gRpyc4f7tGulw_mvxHhfGp',
  /* Your own photos: put image files next to this page and list them here, e.g. hero:'images/hero.jpg'. Empty = use the built-in illustration. */
- photos:{hero:'',badminton:'',pickleball:'',tabletennis:'',class:'',tournament:'',shop:'',coach:'',night:'',lounge:''}};</script>
+ photos:{'hero': 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=2000&q=70&auto=format&fit=crop', 'badminton': 'https://images.unsplash.com/photo-1793312523882-973cb2b10026?w=1000&q=70&auto=format&fit=crop', 'pickleball': 'https://images.unsplash.com/photo-1756477558468-b3e485757470?w=1000&q=70&auto=format&fit=crop', 'tabletennis': 'https://images.unsplash.com/photo-1659303388076-de1535159d6c?w=1000&q=70&auto=format&fit=crop', 'class': 'https://images.unsplash.com/photo-1782892937143-2dc93cb5cd63?w=1400&q=70&auto=format&fit=crop', 'tournament': 'https://images.unsplash.com/photo-1787705190608-352c19d2ba26?w=1400&q=70&auto=format&fit=crop', 'shop': 'https://images.unsplash.com/photo-1708312604109-16c0be9326cd?w=1000&q=70&auto=format&fit=crop', 'coach': 'https://images.unsplash.com/photo-1780233689933-c2f805b3ed36?w=1000&q=70&auto=format&fit=crop', 'night': 'https://images.unsplash.com/photo-1711996151738-657bd95b7cdb?w=1000&q=70&auto=format&fit=crop', 'lounge': 'https://images.unsplash.com/photo-1775993167393-f2add1f8eec2?w=1000&q=70&auto=format&fit=crop'}};</script>
 <script>
 window.ART=(()=>{
 const SK=['#f2c9a8','#dca47e','#b97a56','#8a5a3c','#5c3a27'],HR=['#2b1d16','#141414','#5a3a1e','#3b2a20','#0e0e0e'];
@@ -1194,11 +1262,11 @@ document.querySelectorAll('[data-art]').forEach(el=>{const k=el.dataset.art;pain
 const SP=[{k:'Badminton',ph:'badminton',c:'16 courts',d:'BWF-standard mats and glare-free lighting. Open play, leagues and coaching from age 6.'},
  {k:'Pickleball',ph:'pickleball',c:'6 indoor courts',d:'Tournament-grade indoor courts with open play by skill level and weekly beginner clinics.'},
  {k:'Table tennis',ph:'tabletennis',c:'10 tables',d:'ITTF-approved tables, robot training sessions, club nights and junior squads.'}];
-$('sp3').innerHTML=SP.map((x,i)=>`<article class="scard"><div class="ph" id="spa${i}"></div><div class="body"><span class="cnt">${esc(x.c)}</span><h3>${esc(x.k)}</h3><p>${esc(x.d)}</p><div class="acts"><button class="btn hot sm" data-flow="book" data-pre="${pre({sport:x.k})}">Book a court</button><button class="btn ghost sm" data-goprog="${esc(x.k)}">See classes</button></div></div></article>`).join('');
-SP.forEach((x,i)=>paint($('spa'+i),x.ph,ART?ART.sport(x.k):''));
+$('sp3').innerHTML=SP.map((x,i)=>`<article class="scard"><div class="sphoto"><div class="ph" id="spa${i}"></div><div class="scap"><span class="cnt">${esc(x.c)}</span><h3>${esc(x.k)}</h3></div></div><div class="body"><p>${esc(x.d)}</p><div class="acts"><button class="btn hot sm" data-flow="book" data-pre="${pre({sport:x.k})}">Book a court</button><button class="btn ghost sm" data-goprog="${esc(x.k)}">See classes</button></div></div></article>`).join('');
+SP.forEach((x,i)=>paint($('spa'+i),x.ph,ART?ART.sport(x.k):''));paint($('jph'),'class','');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goprog]');if(!b)return;psport=b.dataset.goprog;drawProgs();$('coaching').scrollIntoView()});
-const GAL=[['tournament','Match day on the main courts'],['class','Junior Foundations class'],['coach','One-on-one coaching'],['night','Friday night pickleball league'],['shop','Pro shop and same-day stringing'],['lounge','Viewing lounge for families']];
-function drawGal(){const real=GAL.some(g=>String(g[0]).startsWith('gx'));$('gallery').hidden=!real;document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.hidden=!real);$('gal').innerHTML=GAL.map((g,i)=>`<button data-gi="${i}"><div class="ph" id="ga${i}" aria-hidden="true"></div><span>${esc(g[1])}</span><span class="vh"> (view larger)</span></button>`).join('');
+const GAL=[['tournament','Match day on the main courts'],['class','Junior Foundations class'],['coach','One-on-one coaching'],['night','Pickleball open play'],['shop','Pro shop and same-day stringing'],['lounge','Courts set up for open play']];
+function drawGal(){const real=GAL.some(g=>PH[g[0]]);$('gallery').hidden=!real;document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.hidden=!real);$('gal').innerHTML=GAL.map((g,i)=>`<button data-gi="${i}"><div class="ph" id="ga${i}" aria-hidden="true"></div><span>${esc(g[1])}</span><span class="vh"> (view larger)</span></button>`).join('');
 GAL.forEach((g,i)=>paint($('ga'+i),g[0],ART?ART.scene(g[0]):''))}
 drawGal();
 let gi=0;const lbShow=i=>{gi=(i+GAL.length)%GAL.length;paint($('lbArt'),GAL[gi][0],ART?ART.scene(GAL[gi][0]):'');$('lbCap').textContent=GAL[gi][1]+`  ·  ${gi+1} of ${GAL.length}`};
@@ -1556,6 +1624,28 @@ function gridView(){const k=D.sport+'|'+D.date;
  return`<div class="cgwrap" role="region" aria-label="Court map" tabindex="0"><table class="cg"><thead><tr><th scope="col">${D.sport==='Table tennis'?'Table':'Court'}</th>${hrs.map(h=>`<th scope="col">${fmtH(h).replace(':00','').replace(' ','')}</th>`).join('')}</tr></thead><tbody>${courts.map(c=>`<tr><th scope="row">${esc(by[c].name.replace(/^(Badminton|Pickleball) court /,'').replace(/^Table /,'T'))}</th>${hrs.map(h=>{const b=by[c].h[h]||past(h),sel=D.time===h&&D.court===c;return`<td><button class="gcell${sel?' on':''}" ${b?'disabled':''} data-v="${h}" data-court="${c}" data-cname="${esc(by[c].name)}" aria-label="${esc(by[c].name)}, ${fmtH(h)}, ${b?'booked':'free'}" aria-pressed="${sel}"></button></td>`}).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Free</th>${hrs.map(h=>`<td class="gfree">${freeAt(h)}</td>`).join('')}</tr></tfoot></table></div>
  <div class="legend"><span><i class="gkey"></i>Free</span><span><i class="gkey b"></i>Booked</span><span><i class="gkey on"></i>Your pick</span><button class="lk" id="wlist">Show times as a list</button></div>`}
 
+
+/* ---------- hero: courts free today (two-tap booking) ---------- */
+let BD='Badminton';const BGRID={};
+function bdDate(){const n=new Date();if(n.getHours()>=21)n.setDate(n.getDate()+1);return iso(n)}
+async function drawBoard(){const box=$('board');if(!SB||!box)return;
+ const ds=bdDate(),today=ds===iso(new Date());
+ $('bdh').textContent=today?'Courts free today':'Courts free tomorrow';
+ $('bdday').textContent=new Date(ds+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+ $('bdtabs').innerHTML=['Badminton','Pickleball','Table tennis'].map(k=>`<button type="button" aria-pressed="${k===BD}" data-bd="${k}">${k}</button>`).join('');
+ const k=BD+'|'+ds,sp=BD;
+ if(!BGRID[k]){$('bdlist').innerHTML='<p class="bdmsg">Checking courts…</p>';
+  const {data,error}=await SB.rpc('court_grid',{p_sport:sp,p_date:ds});BGRID[k]=error||!data?{err:1}:{rows:data};if(BD!==sp)return}
+ const G=BGRID[k];if(G.err){if(!box.hidden&&BD!=='Badminton'){$('bdlist').innerHTML='<p class="bdmsg">Couldn\'t load times. <button class="lk" data-flow="book">Book a court</button></p>'}return}
+ box.hidden=false;
+ const now=new Date(),nowH=today?now.getHours()+now.getMinutes()/60:-1,by={};
+ G.rows.forEach(r=>{const h=+r.start_hour;if(h<=nowH)return;(by[h]=by[h]||[]);if(!r.booked)by[h].push(r)});
+ const hrs=Object.keys(by).map(Number).sort((a,b)=>a-b).filter(h=>by[h].length).slice(0,8);
+ const unit=BD==='Table tennis'?'table':'court';
+ $('bdlist').innerHTML=hrs.length?hrs.map(h=>{const f=by[h];return`<button type="button" class="bdt" data-bt="${h}" data-c="${f[0].court_id}" data-cn="${esc(f[0].court_name)}"><b>${fmtH(h).replace(':00','')}</b><span>${f.length} ${unit}${f.length>1?'s':''} free</span></button>`}).join('')
+  :`<p class="bdmsg">Fully booked ${today?'for the rest of today':'tomorrow'}. <button class="lk" data-flow="book">Choose another day</button></p>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bd]');if(t){BD=t.dataset.bd;drawBoard();return}
+ const b=e.target.closest('[data-bt]');if(b){openFlow('book',{sport:BD,date:bdDate(),time:+b.dataset.bt,court:+b.dataset.c,cname:b.dataset.cn})}});
 /* ---------- catalog extras ---------- */
 async function loadExtras(){if(!SB)return;try{
  const [es,lg,ls,pk,gl,rv]=await Promise.all([SB.rpc('event_spots'),SB.from('leagues').select('*').order('starts_on'),SB.rpc('league_spots'),SB.from('pack_types').select('*').eq('active',true).order('sort'),SB.from('gallery_items').select('*').eq('active',true).order('sort').order('created_at'),SB.rpc('public_reviews')]);
@@ -1803,7 +1893,7 @@ async function mGallery(box){const {data}=await SB.from('gallery_items').select(
 function handleOffer(h){const m=h.match(/^#offer=(\w+):([\w-]+)/);if(!m)return false;history.replaceState(null,'',location.pathname+'#top');
  (CATP||Promise.resolve()).then(()=>{const [,fl,it]=m,p=progOf(it);const pr=fl==='camp'?{camp:it}:fl==='event'?{event:it}:fl==='league'?{league:it}:fl==='coach'&&p?{who:p.w,sport:p.s,level:p.l,batch:it}:{};if(flows[fl])openFlow(fl,pr)});return true}
 let CATP=null;
-if(SB){SB.auth.getSession().then(({data})=>{SESSION=data&&data.session;AUTHREADY=true;drawAccount();route()});
+drawBoard();if(SB){SB.auth.getSession().then(({data})=>{SESSION=data&&data.session;AUTHREADY=true;drawAccount();route()});
  SB.auth.onAuthStateChange((ev,sess)=>{const was=!!SESSION;SESSION=sess;
   if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>{drawAccount();openAuth('newpw')},0);return}
   if(ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED'){drawHeader();return}
