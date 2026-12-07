@@ -55,8 +55,16 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true,
-      "baseUrl": "/app"
+      "reactCompiler": true
+    },
+    "owner": "uk.dasari",
+    "extra": {
+      "eas": {
+        "projectId": "e69348eb-9476-4c28-b7a5-646d5fed685b"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
