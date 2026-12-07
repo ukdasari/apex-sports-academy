@@ -1,0 +1,20 @@
+# Run from expo.dev → Workflows → "Submit iOS build" → Run.
+# Sends an existing App Store build to App Store Connect (TestFlight).
+name: Submit iOS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: EAS build ID of the iOS App Store build
+        required: true
+        type: string
+
+jobs:
+  submit_ios:
+    name: Submit to App Store Connect
+    type: submit
+    params:
+      platform: ios
+      build_id: ${{ inputs.build_id }}
+      profile: production
