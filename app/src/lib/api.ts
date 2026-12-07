@@ -105,8 +105,8 @@ async function fn(name: string, body: Record<string, unknown>) {
   return data as any;
 }
 /** Starts payment. Returns {paid} when credit covered it, or {url} for Stripe Checkout. */
-export const checkout = (ref: string, email: string, useCredit: boolean) =>
-  fn('payments', { action: 'checkout', ref, email, useCredit, back: '#app-paid=' + ref }) as Promise<{ url?: string; paid?: boolean; credit?: number }>;
+export const checkout = (ref: string, email: string, useCredit: boolean, back = '#app-paid=' + ref) =>
+  fn('payments', { action: 'checkout', ref, email, useCredit, back }) as Promise<{ url?: string; paid?: boolean; credit?: number }>;
 export const cancelRef = (ref: string) =>
   fn('payments', { action: 'cancel', ref }) as Promise<{ refunded?: number; how?: string[]; endsAtPeriodEnd?: boolean }>;
 

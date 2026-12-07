@@ -1,0 +1,1 @@
+{"name": "Apex Sports Academy", "short_name": "Apex", "start_url": "/app/", "scope": "/app/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0A4033", "icons": [{"src": "/app/apple-touch-icon.png", "sizes": "512x512", "type": "image/png"}]}

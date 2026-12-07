@@ -1,5 +1,6 @@
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
+import { Platform } from 'react-native';
 
 import { checkout, wallet } from './api';
 import { supabase } from './supabase';
@@ -12,9 +13,10 @@ export async function payFor(ref: string, email: string, signedIn: boolean): Pro
     if (signedIn) {
       try { useCredit = (await wallet()).credit > 0; } catch {}
     }
-    const r = await checkout(ref, email, useCredit);
+    const r = await checkout(ref, email, useCredit, Platform.OS === 'web' ? '#paid=' + ref : undefined);
     if (r.paid) return { state: 'paid', credit: r.credit };
     if (!r.url) return { state: 'error' };
+    if (Platform.OS === 'web') { window.location.assign(r.url); return { state: 'pending' }; }
     // The website's #app-paid page sends people back to apexsports://paid, which closes this sheet.
     await WebBrowser.openAuthSessionAsync(r.url, Linking.createURL('paid'));
     return { state: (await isPaid(ref)) ? 'paid' : 'pending' };

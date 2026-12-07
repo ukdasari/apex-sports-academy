@@ -11,7 +11,9 @@
       "bundleIdentifier": "com.apexsportsacademy.app",
       "supportsTablet": true,
       "usesAppleSignIn": true,
-      "config": { "usesNonExemptEncryption": false }
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.apexsportsacademy.app",
@@ -25,14 +27,23 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "Apex Sports Academy",
+      "shortName": "Apex",
+      "themeColor": "#0A4033",
+      "backgroundColor": "#FFFFFF"
     },
     "plugins": [
       "expo-router",
       "expo-apple-authentication",
       "expo-sqlite",
       "expo-font",
-      ["expo-notifications", { "color": "#0F5A46" }],
+      [
+        "expo-notifications",
+        {
+          "color": "#0F5A46"
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -44,7 +55,8 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": true,
+      "baseUrl": "/app"
     }
   }
 }

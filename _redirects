@@ -1,0 +1,10 @@
+/app/book /app/index.html 200
+/app/trial /app/index.html 200
+/app/dropin /app/index.html 200
+/app/login /app/index.html 200
+/app/bookings /app/index.html 200
+/app/classes /app/index.html 200
+/app/wallet /app/index.html 200
+/app/account /app/index.html 200
+/app/auth-callback /app/index.html 200
+/app/booking/* /app/index.html 200
