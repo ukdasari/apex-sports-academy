@@ -30,6 +30,7 @@ async function shoot(name,tap){
   const f=document.createElement('iframe');f.src='/app';stage.appendChild(f);
   await new Promise(r=>f.onload=r);
   const d=f.contentDocument;
+  const hs=d.createElement('style');hs.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important;width:0!important}';d.head.appendChild(hs);
   await wait(5000);
   for(const t of tap){tapIn(d,t);await wait(3500)}
   d.querySelectorAll('noscript').forEach(n=>n.remove());
