@@ -5,10 +5,10 @@ import { Alert, Linking, Platform, ScrollView, StyleSheet, Switch, Text, View } 
 
 import { ChevronIcon } from '@/components/icons';
 import { Button, C, Card, Display, F, H2, Note, T, tap } from '@/components/ui';
-import { myProgress, submitFlow, type Progress } from '@/lib/api';
+import { myProgress, type Progress } from '@/lib/api';
 import { signOut, useAuth } from '@/lib/auth';
 import { askPermission, remindersOn, setRemindersOn } from '@/lib/reminders';
-import { SITE } from '@/lib/supabase';
+import { SITE, supabase } from '@/lib/supabase';
 import { useData } from '@/lib/use-data';
 
 export default function Account() {
@@ -27,16 +27,22 @@ export default function Account() {
   }
   function requestDelete() {
     const go = async () => {
-      try {
-        await submitFlow('contact', { name: name || email, email, message: `Please delete my Apex account and personal data (${email}). Requested from the mobile app.` });
-        setMsg('We got your request and will delete your account within 7 days. We\'ll email you when it\'s done.');
-        await signOut();
-      } catch {
-        setMsg('We couldn\'t send that. Please email uk.dasari@gmail.com.');
+      setMsg('Deleting your account…');
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) {
+        setMsg('We couldn\'t delete your account. Check your connection and try again.');
+        return;
       }
+      await signOut();
+      setMsg('Your account and personal details have been deleted.');
     };
-    if (Platform.OS === 'web') return go();
-    Alert.alert('Delete your account?', 'Your account, bookings history and saved players will be deleted. Upcoming bookings will be cancelled.', [
+    const title = 'Delete your account?';
+    const body = 'This permanently deletes your login, profile and saved players, and removes your name, email and phone from past bookings. This can\'t be undone.';
+    if (Platform.OS === 'web') {
+      if (window.confirm(`${title}\n\n${body}`)) go();
+      return;
+    }
+    Alert.alert(title, body, [
       { text: 'Keep my account', style: 'cancel' },
       { text: 'Delete account', style: 'destructive', onPress: go },
     ]);
