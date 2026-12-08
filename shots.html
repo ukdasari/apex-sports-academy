@@ -33,8 +33,10 @@ async function shoot(name,tap){
   if(tap){tapIn(d,tap);await wait(4500)}
   d.querySelectorAll('noscript').forEach(n=>n.remove());
   for(let i=0;i<20;i++){await wait(500);if([...d.images].every(x=>x.complete))break}
-  await inline(d);
-  const blob=await domToBlob(d.documentElement,{scale:3,width:430,height:932,type:'image/png',backgroundColor:'#ffffff'});
+  await Promise.all([...d.images].map(i=>fetch(i.currentSrc||i.src,{mode:'cors'}).catch(()=>0)));
+  const o={scale:3,width:430,height:932,type:'image/png',backgroundColor:'#ffffff',timeout:60000};
+  await domToBlob(d.documentElement,o);
+  const blob=await domToBlob(d.documentElement,o);
   f.remove();return blob;
 }
 async function run(){
