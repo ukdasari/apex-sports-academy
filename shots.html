@@ -6,7 +6,7 @@
 <p id="st">Waiting…</p><div id="out"></div><div id="stage"></div>
 <script type="module">
 import { domToBlob } from 'https://cdn.jsdelivr.net/npm/modern-screenshot@4/+esm';
-const ROUTES=[['home',null],['book','[aria-label="Book badminton"]'],['classes','text:Coaching programs'],['trial','text:Try a free class']];
+const ROUTES=[['home',null],['book','[aria-label="Book Badminton"]'],['classes','text:Coaching programs'],['trial','text:Try a free class']];
 const st=document.getElementById('st'),out=document.getElementById('out'),stage=document.getElementById('stage');
 const target=window.parent!==window?window.parent:window.opener;
 const post=m=>{try{target&&target.postMessage(m,'*')}catch(e){}};
