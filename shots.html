@@ -10,6 +10,7 @@ const ROUTES=[['home',[]],['book',['[aria-label="Book Badminton"]','day:1']],['c
 const st=document.getElementById('st'),out=document.getElementById('out'),stage=document.getElementById('stage');
 const target=window.parent!==window?window.parent:window.opener;
 const post=m=>{try{target&&target.postMessage(m,'*')}catch(e){}};
+let VW=430,VH=932,SC=3;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function tapIn(d,sel){
   let el;
@@ -27,7 +28,7 @@ async function inline(d){
   await wait(800);
 }
 async function shoot(name,tap){
-  const f=document.createElement('iframe');f.src='/app';stage.appendChild(f);
+  const f=document.createElement('iframe');f.src='/app';f.style.width=VW+'px';f.style.height=VH+'px';stage.appendChild(f);
   await new Promise(r=>f.onload=r);
   const d=f.contentDocument;
   const hs=d.createElement('style');hs.textContent='html,body,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important;width:0!important}';d.head.appendChild(hs);
@@ -37,7 +38,7 @@ async function shoot(name,tap){
   d.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decoding='sync'});
   for(let i=0;i<40;i++){await wait(500);if([...d.images].every(x=>x.complete&&x.naturalWidth))break}
   await Promise.all([...d.images].map(i=>fetch(i.currentSrc||i.src,{mode:'cors'}).catch(()=>0)));
-  const o={scale:3,width:430,height:932,type:'image/png',backgroundColor:'#ffffff'};
+  const o={scale:SC,width:VW,height:VH,type:'image/png',backgroundColor:'#ffffff'};
   await domToBlob(d.documentElement,o);
   const blob=await domToBlob(d.documentElement,o);
   f.remove();return blob;
@@ -50,7 +51,7 @@ async function run(){
   }
   st.textContent='Done';post({done:true});
 }
-window.addEventListener('message',e=>{if(e.data&&e.data.cmd==='go')run()});
+window.addEventListener('message',e=>{if(e.data&&e.data.cmd==='go'){if(e.data.w){VW=e.data.w;VH=e.data.h;SC=e.data.scale}run()}});
 post({ready:true});
 if(!target)run();
 </script>
