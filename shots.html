@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>App Store screenshots</title>
-<style>body{font:14px system-ui;margin:16px;background:#0a4033;color:#fff}#stage{position:fixed;left:-5000px;top:0}iframe{width:430px;height:932px;border:0;background:#fff}#out img{width:215px;margin:6px;border-radius:12px}</style>
+<style>body{font:14px system-ui;margin:16px;background:#0a4033;color:#fff}#stage{position:fixed;left:0;top:0;z-index:-1;opacity:.02;pointer-events:none}iframe{width:430px;height:932px;border:0;background:#fff}#out img{width:215px;margin:6px;border-radius:12px}</style>
 </head><body>
 <p id="st">Waiting…</p><div id="out"></div><div id="stage"></div>
 <script type="module">
@@ -32,9 +32,10 @@ async function shoot(name,tap){
   await wait(5000);
   if(tap){tapIn(d,tap);await wait(4500)}
   d.querySelectorAll('noscript').forEach(n=>n.remove());
-  for(let i=0;i<20;i++){await wait(500);if([...d.images].every(x=>x.complete))break}
+  d.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decoding='sync'});
+  for(let i=0;i<40;i++){await wait(500);if([...d.images].every(x=>x.complete&&x.naturalWidth))break}
   await Promise.all([...d.images].map(i=>fetch(i.currentSrc||i.src,{mode:'cors'}).catch(()=>0)));
-  const o={scale:3,width:430,height:932,type:'image/png',backgroundColor:'#ffffff',timeout:60000};
+  const o={scale:3,width:430,height:932,type:'image/png',backgroundColor:'#ffffff'};
   await domToBlob(d.documentElement,o);
   const blob=await domToBlob(d.documentElement,o);
   f.remove();return blob;
