@@ -29,7 +29,7 @@ export default function Trial() {
     setBusy(true);
     setErr('');
     try {
-      const r = await submitFlow('trial', { sport, who, date, time, player: who === 'Junior' ? player : '', notes, name: c.name, email: c.email, phone: c.phone, sms: c.sms });
+      const r = await submitFlow('trial', { sport, who, date, time, player: who === 'Junior' ? player : '', notes, name: c.name, email: c.email, phone: c.phone, sms: c.sms, agree: c.agree });
       setRef(r.ref);
     } catch (e: any) {
       setErr(e.message);

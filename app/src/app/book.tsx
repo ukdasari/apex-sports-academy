@@ -52,7 +52,7 @@ export default function Book() {
     setBusy(true);
     setErr('');
     try {
-      const r = await submitFlow('book', { sport, date, time, dur, court: court?.id, name: c.name, email: c.email, phone: c.phone, sms: c.sms });
+      const r = await submitFlow('book', { sport, date, time, dur, court: court?.id, name: c.name, email: c.email, phone: c.phone, sms: c.sms, agree: c.agree });
       let note = r.preferred_taken ? `Your first-choice court was just taken, so you have ${r.court}. ` : '';
       let tone: 'ok' | 'info' | 'error' = 'ok';
       if (pay === 'now' && (r.price ?? 0) > 0) {

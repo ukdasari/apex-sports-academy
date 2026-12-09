@@ -77,6 +77,7 @@ const ERRS: Record<string, string> = {
   no_class_that_day: "That class doesn't run on that day.",
   invalid_contact: 'Please check your name, email and phone.',
   rate_limited: 'Too many tries in a short time. Please wait a minute.',
+  waiver_required: 'Please tick the box to agree to the academy rules and waiver.',
 };
 export const errorText = (e: any) => {
   const m = String(e?.message ?? e ?? '');

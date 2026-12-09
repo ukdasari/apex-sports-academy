@@ -39,7 +39,7 @@ export default function DropIn() {
     setBusy(true);
     setErr('');
     try {
-      const r = await submitFlow('dropin', { batch: batch!.id, date, player, name: c.name, email: c.email, phone: c.phone, sms: c.sms, use_credit: useCredit });
+      const r = await submitFlow('dropin', { batch: batch!.id, date, player, name: c.name, email: c.email, phone: c.phone, sms: c.sms, agree: c.agree, use_credit: useCredit });
       if (r.used_credit) return setDone({ ref: r.ref, note: 'Paid with 1 class credit.', tone: 'ok' });
       const pr = await payFor(r.ref, c.email, signedIn);
       setDone({ ref: r.ref, tone: pr.state === 'paid' ? 'ok' : 'info',

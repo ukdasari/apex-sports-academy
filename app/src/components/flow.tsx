@@ -1,20 +1,21 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 
 import { useAuth } from '@/lib/auth';
+import { SITE } from '@/lib/supabase';
 
 import { Button, C, Display, F, Field, Note, T } from './ui';
 
-export type Contact = { name: string; email: string; phone: string; sms: boolean };
+export type Contact = { name: string; email: string; phone: string; sms: boolean; agree: boolean };
 export function useContact() {
   const { session, name, email } = useAuth();
   const phone = (session?.user?.user_metadata as any)?.phone ?? '';
   const [o, setO] = useState<Partial<Contact>>({});
-  const c: Contact = { name: o.name ?? name, email: o.email ?? email, phone: o.phone ?? phone, sms: o.sms ?? true };
+  const c: Contact = { name: o.name ?? name, email: o.email ?? email, phone: o.phone ?? phone, sms: o.sms ?? true, agree: o.agree ?? false };
   const setC = (f: (x: Contact) => Contact) => setO(f(c));
-  const valid = c.name.trim().length > 1 && /^\S+@\S+\.\S+$/.test(c.email.trim()) && c.phone.replace(/\D/g, '').length >= 10;
+  const valid = c.name.trim().length > 1 && /^\S+@\S+\.\S+$/.test(c.email.trim()) && c.phone.replace(/\D/g, '').length >= 10 && c.agree;
   return { c, setC, valid, signedIn: !!session };
 }
 
@@ -29,6 +30,18 @@ export function ContactFields({ c, setC, signedIn }: { c: Contact; setC: (f: (x:
         <T size={15} style={{ flex: 1 }}>Text me reminders</T>
         <Switch value={c.sms} onValueChange={(v) => setC((x) => ({ ...x, sms: v }))} trackColor={{ true: C.green, false: C.line }} thumbColor={C.white} />
       </View>
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: c.agree }}
+        accessibilityLabel="I agree to the academy rules, waiver and cancellation policy"
+        onPress={() => setC((x) => ({ ...x, agree: !x.agree }))}
+        style={s.agree}>
+        <View style={[s.box, c.agree && s.boxOn]}>{c.agree ? <Text style={s.tick}>✓</Text> : null}</View>
+        <Text style={s.agreeT}>
+          I agree to the academy rules, waiver and{' '}
+          <Text style={s.link} onPress={() => Linking.openURL(`${SITE}/terms.html`)}>cancellation policy</Text>.
+        </Text>
+      </Pressable>
     </View>
   );
 }
@@ -65,6 +78,12 @@ export function Done({ title, refCode, lines, payNote, payTone = 'ok' }: { title
 
 const s = StyleSheet.create({
   sw: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4, marginBottom: 6 },
+  agree: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10, marginBottom: 8 },
+  box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.green, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  boxOn: { backgroundColor: C.green },
+  tick: { color: C.white, fontSize: 15, fontWeight: '800', lineHeight: 18 },
+  agreeT: { flex: 1, fontSize: 15, lineHeight: 21, color: C.ink },
+  link: { color: C.green, textDecorationLine: 'underline' },
   num: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderColor: C.green, alignItems: 'center', justifyContent: 'center' },
   numT: { fontFamily: F.bold, color: C.green, fontSize: 14 },
   qr: { padding: 14, borderRadius: 12, borderWidth: 1, borderColor: C.line, marginTop: 12, backgroundColor: C.white },
