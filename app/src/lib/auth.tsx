@@ -5,7 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 
-import { SITE, supabase } from './supabase';
+import { resetClient, SITE, supabase } from './supabase';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -53,7 +53,7 @@ export async function signUpEmail(name: string, email: string, phone: string, pa
   return { needsConfirm: !data.session };
 }
 export async function resetPassword(email: string) {
-  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: SITE + '/#reset' });
+  const { error } = await resetClient.auth.resetPasswordForEmail(email.trim(), { redirectTo: SITE + '/' });
   if (error) throw new Error(nice(error.message));
 }
 

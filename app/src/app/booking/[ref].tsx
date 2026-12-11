@@ -57,7 +57,7 @@ export default function BookingDetail() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48, gap: 4 }}>
+    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48, gap: 4 }} contentInsetAdjustmentBehavior="automatic">
       <Stack.Screen options={{ title: it.kind }} />
       <Display size={36}>{it.title}</Display>
       <T mute>{when(it.starts)} – {timeOnly(it.ends)}</T>

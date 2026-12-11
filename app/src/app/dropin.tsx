@@ -54,7 +54,7 @@ export default function DropIn() {
   if (done) return <Done title={`${batch!.name} · ${dayLabel(date!)} · ${fmtH(batch!.h)}`} refCode={done.ref} lines={[`Player: ${player}`]} payNote={done.note} payTone={done.tone} />;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentInsetAdjustmentBehavior="automatic">
       <T mute>Join a single class without signing up for the month. {money(FEE)} per class, or 1 class-pack credit.</T>
       {useCredit ? <Note tone="ok">You have {credits} class credit{credits === 1 ? '' : 's'}. This drop-in will use one.</Note> : null}
       <View style={{ marginTop: 14 }}><Segmented value={sport} options={SPORTS} onChange={(s) => { setSport(s); setBatch(null); setDate(null); }} /></View>

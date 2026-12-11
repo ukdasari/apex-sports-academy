@@ -23,7 +23,7 @@ export default function RootLayout() {
     <AuthProvider>
       <ThemeProvider value={theme}>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerTintColor: C.green, headerTitleStyle: { fontFamily: F.heavy, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal', contentStyle: { backgroundColor: C.white } }}>
+        <Stack screenOptions={{ headerTintColor: C.green, headerTitleStyle: { fontFamily: F.heavy, fontSize: 19, color: C.ink }, headerBackButtonDisplayMode: 'minimal', headerTransparent: false, headerStyle: { backgroundColor: C.white }, headerShadowVisible: true, contentStyle: { backgroundColor: C.white } }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="book" options={{ title: 'Book a court', presentation: 'modal' }} />
           <Stack.Screen name="trial" options={{ title: 'Free trial class', presentation: 'modal' }} />

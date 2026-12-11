@@ -43,7 +43,7 @@ export default function Trial() {
       lines={['Arrive 10 minutes early in court shoes. We provide the equipment.', 'The coach will recommend a program after class.']} />;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentInsetAdjustmentBehavior="automatic">
       <T mute>One free class per person, any sport, any level. Equipment is provided.</T>
       <View style={{ marginTop: 14 }}><Segmented value={sport} options={SPORTS} onChange={setSport} /></View>
 

@@ -60,7 +60,7 @@ export function Step({ n, title, children, done }: { n: number; title: string; c
 
 export function Done({ title, refCode, lines, payNote, payTone = 'ok' }: { title: string; refCode: string; lines: string[]; payNote?: string; payTone?: 'ok' | 'info' | 'error' }) {
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, alignItems: 'center', gap: 6 }}>
+    <ScrollView contentContainerStyle={{ padding: 20, alignItems: 'center', gap: 6 }} contentInsetAdjustmentBehavior="automatic">
       <Display size={40} style={{ textAlign: 'center', marginTop: 8 }}>You're booked</Display>
       <T bold style={{ textAlign: 'center' }}>{title}</T>
       {lines.map((l) => <T key={l} mute style={{ textAlign: 'center' }}>{l}</T>)}

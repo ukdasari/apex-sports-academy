@@ -26,3 +26,9 @@ if (Platform.OS !== 'web') {
 }
 
 export const SITE = 'https://txprosper-projectshowcase.com';
+
+/** Password-reset emails open on the website, which can't redeem the app's PKCE code.
+ *  This stateless client asks for a link the website can finish on its own. */
+export const resetClient = createClient(url, key, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, flowType: 'implicit' },
+});

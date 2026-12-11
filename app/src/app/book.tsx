@@ -77,7 +77,7 @@ export default function Book() {
     );
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentInsetAdjustmentBehavior="automatic">
       <Segmented value={sport} options={SPORTS} onChange={pickSport} />
 
       <Step n={1} title="Day" done={!!date}>
